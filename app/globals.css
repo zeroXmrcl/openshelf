@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #141414;
+  --color-surface: #1b1b1b;
+  --color-surface-2: #1f1f1f;
+  --color-ink: #fcfcfc;
+  --color-muted: #9a9a9a;
+  --color-faint: #666666;
+  --color-hair: rgba(255, 255, 255, 0.08);
+  --font-serif: var(--font-serif), "Instrument Serif", Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+html, body { background: #141414; color: #fcfcfc; }
+body { font-family: var(--font-sans), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: rgba(252, 252, 252, 0.18); }
+
+.banner {
+  background:
+    radial-gradient(120% 140% at 85% 0%, rgba(255,255,255,0.07), transparent 55%),
+    radial-gradient(90% 120% at 10% 100%, rgba(255,255,255,0.04), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 7px),
+    #1a1a1a;
+}
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");
+}
+
+/* 3D book with crisp edge anti-aliasing */
+.book-scene {
+  perspective: 1400px;
+}
+.book {
+  position: relative;
+  transform-style: preserve-3d;
+  -webkit-font-smoothing: antialiased;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.book.dragging { transition: none; }
+.book > .face {
+  position: absolute;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  outline: 1px solid transparent;
+  -webkit-font-smoothing: antialiased;
+}
+.pages {
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.18), transparent 28%, transparent 72%, rgba(0,0,0,.1)),
+    repeating-linear-gradient(90deg, #e6e0d2 0 1px, #d9d3c4 1px 2px, #ebe6da 2px 3px);
+}
+.pages-h {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.16), transparent 40%, rgba(0,0,0,.12)),
+    repeating-linear-gradient(0deg, #e6e0d2 0 1px, #d9d3c4 1px 2px, #ebe6da 2px 3px);
+}
+.cover-sheen {
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.12) 0, rgba(255,255,255,.07) 3%, transparent 10%),
+    linear-gradient(115deg, rgba(255,255,255,.1) 0%, transparent 32%, transparent 70%, rgba(0,0,0,.1) 100%);
+}
+.back-sheen {
+  background:
+    linear-gradient(270deg, rgba(0,0,0,.12) 0, rgba(255,255,255,.06) 3%, transparent 10%),
+    linear-gradient(245deg, rgba(255,255,255,.07) 0%, transparent 35%, transparent 72%, rgba(0,0,0,.1) 100%);
+}
+.book-shadow {
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.42) 0%, rgba(0,0,0,.14) 48%, transparent 76%);
+}
+
+/* shelf */
+.spine { transition: transform .42s cubic-bezier(.2,.7,.2,1), filter .3s; }
+.spine-text { writing-mode: vertical-rl; transform: rotate(180deg); }
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+@keyframes drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes drawer-out { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes view-swap { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.drawer { animation: drawer-in .42s cubic-bezier(.2,.75,.2,1); }
+.drawer-out { animation: drawer-out .32s cubic-bezier(.4,0,.2,1) forwards; }
+.fade { animation: fade-in .3s ease; }
+.fade-out { animation: fade-out .28s ease forwards; }
+.view-swap { animation: view-swap .38s cubic-bezier(.2,.7,.2,1); }
+.rise { animation: rise .42s cubic-bezier(.2,.7,.2,1) both; }
+.tab-ink { transition: transform .32s cubic-bezier(.2,.7,.2,1), width .32s cubic-bezier(.2,.7,.2,1); }
+.view-pill { transition: transform .32s cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) {
+  .drawer, .drawer-out, .fade, .fade-out, .view-swap, .rise { animation: none; }
+  .book, .spine, .tab-ink, .view-pill { transition: none; }
+}

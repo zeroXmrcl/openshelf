@@ -1,0 +1,18 @@
+services:
+  openshelf:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file: .env
+    environment:
+      MCP_API_TOKEN: ${MCP_API_TOKEN}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
+      DATA_DIR: /data
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+    volumes:
+      - openshelf-data:/data
+    restart: unless-stopped
+
+volumes:
+  openshelf-data:
