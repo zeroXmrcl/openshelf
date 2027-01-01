@@ -3,8 +3,6 @@
   <img src=".github/assets/banner-light.png" alt="openshelf" width="100%">
 </picture>
 
-<img src=".github/assets/screenshot-dark.png" alt="openshelf library view" width="100%">
-
 ## Features
 
 - Public library with gallery, shelf and rating views
@@ -12,6 +10,8 @@
 - Admin panel for books, covers, profile, avatar and banner
 - MCP endpoint for adding and editing books from an AI client
 - Read-only public books API
+
+<img src=".github/assets/screenshot-dark.png" alt="openshelf library view" width="100%">
 
 ## Quick start
 
