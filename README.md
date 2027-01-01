@@ -3,8 +3,6 @@
   <img src=".github/assets/banner-light.png" alt="openshelf" width="100%">
 </picture>
 
-A public shelf with a 3D cover gallery, a rating list and an admin panel.
-
 <img src=".github/assets/screenshot-dark.png" alt="openshelf library view" width="100%">
 
 ## Features
